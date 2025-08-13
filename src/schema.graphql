@@ -1,0 +1,52 @@
+type Query {
+  todo(id: ID!): Todo
+  todos: [Todo]
+  users: [User]
+  user(id: ID!): User
+}
+
+type Mutation {
+  createTodo(title: String!, description: String!, completed: Boolean!, userId: ID!): Todo
+  deleteTodo(id: ID!): Boolean
+  updateTodo(id: ID!, title: String, description: String, completed: Boolean): Todo
+
+  signupUser(name: String!, username: String!, email: String!, password: String!): AuthPayload
+  loginUser(email: String!, password: String!): AuthPayload
+  logoutUser: Boolean
+  deleteUser(id: ID!): Boolean
+  updateUser(id: ID!, name: String, username: String, email: String): User
+}
+
+type Todo {
+  _id:ID
+  id: ID!
+  title: String!
+  description: String!
+  completed: Boolean!
+  userId: ID!
+}
+
+
+type User {
+    _id:ID
+    id:ID!
+    name: String!
+    username: String!
+    email: String!
+    password: String!
+}
+
+type ReturnUser{
+  id:ID!
+  name: String!
+  username: String!
+  email: String!
+  password: String
+}
+
+type AuthPayload {
+  message: String!
+  success: Boolean!
+  token: String
+  user: ReturnUser
+}
